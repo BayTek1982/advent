@@ -60,6 +60,7 @@
   .tuer.v7{background:radial-gradient(circle at 8px 8px,rgba(255,255,255,.35) 3px,transparent 4px) 0 0/18px 18px,linear-gradient(160deg,#ffca28,#f9a825);color:#5a3d0b}
   .tuer .nr{position:relative;z-index:1;background:rgba(0,0,0,.28);border-radius:50%;width:1.7em;height:1.7em;display:flex;align-items:center;justify-content:center;font-size:.85em;text-shadow:0 2px 0 rgba(0,0,0,.25)}
   .tuer.v7 .nr{background:rgba(255,255,255,.55)}
+  .tuer .pkt{position:absolute;bottom:3px;left:0;right:0;text-align:center;font-size:9px;letter-spacing:1px;color:#fff3c4;z-index:1;text-shadow:0 1px 2px rgba(0,0,0,.6);font-family:Nunito,sans-serif}
   .tuer .deko{position:absolute;top:3px;left:5px;font-size:15px;z-index:1;filter:drop-shadow(0 1px 1px rgba(0,0,0,.4))}
   .tuer .schleife{position:absolute;inset:0;pointer-events:none;border-radius:12px;
     background:linear-gradient(90deg,transparent 46%,rgba(255,215,90,.85) 46% 54%,transparent 54%),linear-gradient(0deg,transparent 46%,rgba(255,215,90,.85) 46% 54%,transparent 54%);opacity:.55}
@@ -91,6 +92,7 @@
   .karte::before{content:"";position:absolute;top:0;left:0;right:0;height:10px;background:linear-gradient(90deg,#ff5252,#ffca28,#69f0ae,#40c4ff,#e040fb)}
   @keyframes auf{from{transform:scale(.9);opacity:0}to{transform:none;opacity:1}}
   .karte .tag{font-family:'Fraunces',serif;font-weight:800;color:var(--rot);font-size:15px;letter-spacing:1px;text-transform:uppercase}
+  .stufe{display:inline-block;color:#fff;font-weight:800;font-size:13px;border-radius:999px;padding:3px 10px;margin-top:6px}
   .karte h2{font-family:'Fraunces',serif;font-size:21px;line-height:1.35;margin:8px 0 16px;font-weight:600}
   .zu-x{position:absolute;top:10px;right:12px;background:none;border:none;font-size:26px;cursor:pointer;color:#7a6a55}
   .eingabe{display:flex;gap:8px}
@@ -138,31 +140,37 @@
 
 <script>
 const RAETSEL = [
-  {f:"Was hat einen Hals, aber keinen Kopf?", a:["flasche"], t:"Daraus trinkt man."},
-  {f:"Je mehr man davon wegnimmt, desto größer wird es. Was ist das?", a:["loch"], t:"Denk an einen Spaten und den Garten."},
-  {f:"Was wird nass, während es trocknet?", a:["handtuch","tuch"], t:"Du brauchst es nach dem Duschen."},
-  {f:"Es hat viele Zähne, beißt aber nie. Was ist das?", a:["kamm","saege","reissverschluss","rechen"], t:"Damit machst du morgens deine Haare."},
-  {f:"Ich habe Städte, aber keine Häuser, Wälder, aber keine Bäume, und Wasser, aber keine Fische. Was bin ich?", a:["karte","landkarte","atlas","globus"], t:"Man braucht mich, um den Weg zu finden – früher aus Papier."},
-  {f:"Nikolaus-Rätsel: Welches Wort wird im Wörterbuch immer falsch geschrieben?", a:["falsch"], t:"Lies die Frage ganz genau!"},
-  {f:"Was reist einmal um die ganze Welt und bleibt dabei immer in seiner Ecke?", a:["briefmarke","marke"], t:"Sie klebt auf einem Brief."},
-  {f:"Ich trage Nadeln, aber nähe nie. Im Dezember stehe ich im Wohnzimmer und werde geschmückt. Wer bin ich?", a:["tannenbaum","tanne","christbaum","weihnachtsbaum","baum"], t:"Unter mir liegen an Heiligabend die Geschenke."},
-  {f:"Wie geht die Reihe weiter?  2 – 4 – 8 – 16 – ?", a:["32"], zahl:true, t:"Jede Zahl ist doppelt so groß wie die vorige."},
-  {f:"Was gehört dir, wird aber von anderen viel öfter benutzt als von dir selbst?", a:["name","namen"], t:"Andere rufen dich damit."},
-  {f:"Ich bin weiß und falle leise vom Himmel. Nimmst du mich in die warme Hand, verschwinde ich. Was bin ich?", a:["schnee","schneeflocke","flocke"], t:"Daraus baut man einen Mann mit Karottennase."},
-  {f:"Was läuft den ganzen Tag, hat aber keine Beine?", a:["uhr","zeit","wasser","nase","bach","fluss"], t:"Es gibt mehrere richtige Antworten – eine hängt an der Wand und tickt."},
-  {f:"Am Morgen geht es auf vier Beinen, am Mittag auf zwei und am Abend auf drei. Was ist das?", a:["mensch"], t:"Morgen, Mittag und Abend stehen für ein ganzes Leben. Der Stock am Abend ist das dritte Bein."},
-  {f:"Buchstabensalat: Bring die Buchstaben in die richtige Reihenfolge –  N · E · Z · R · E · K", a:["kerzen"], t:"Davon brennen vier auf dem Adventskranz."},
-  {f:"Wie viele Monate im Jahr haben 28 Tage?", a:["12","zwoelf","alle"], t:"Nicht nur der Februar …"},
-  {f:"Was ist schwerer: ein Kilo Federn oder ein Kilo Eisen?", a:["gleich","beide","keins","keines","egal","gleichschwer"], t:"Lies noch einmal genau, wie viel es jeweils ist."},
-  {f:"Was kann man fangen, aber nicht werfen?", a:["erkaeltung","schnupfen","grippe","virus"], t:"Im Winter passiert das schnell, wenn man keine Mütze trägt."},
-  {f:"Ich bin eine Zahl. Nimmst du mich mal mich selbst, kommt 81 heraus. Welche Zahl bin ich?", a:["9","neun"], zahl:true, t:"Schau ins Einmaleins mit sich selbst."},
-  {f:"Je mehr es davon gibt, desto weniger kannst du sehen. Was ist das?", a:["dunkelheit","nebel","finsternis","dunkel","nacht"], t:"Im Dezember wird es abends schon früh so."},
-  {f:"Was hat ein Auge, kann aber nicht sehen?", a:["nadel","naehnadel","hurrikan","sturm","wirbelsturm"], t:"Oma fädelt dort einen Faden ein."},
-  {f:"Was steigt jedes Jahr, kommt aber nie wieder herunter?", a:["alter"], t:"Am Geburtstag wird es eins mehr."},
-  {f:"Ich habe Blätter, bin aber kein Baum. Ich habe einen Rücken, aber keine Knochen. Was bin ich?", a:["buch"], t:"Man liest mich gern abends im Bett."},
-  {f:"Buchstabensalat: C · H · E · N · P · L · Ä · T · Z", a:["plaetzchen"], t:"Riecht nach Zimt und kommt aus dem Backofen."},
-  {f:"Es ist rund und glänzt, hängt am Baum, doch essen kann man es kaum. Was ist das?", a:["kugel","christbaumkugel","weihnachtskugel","baumkugel"], t:"Sie ist aus Glas und zerbricht leicht."}
+  // ★ Leicht (1.–6.)
+  {f:"Was hat zwei Hände, kann aber nicht klatschen?", a:["uhr","armbanduhr","wanduhr"], l:"Uhr", t:"Es tickt."},
+  {f:"Je mehr man davon wegnimmt, desto größer wird es. Was ist das?", a:["loch"], l:"Loch", t:"Denk an einen Spaten und den Garten."},
+  {f:"Was hat einen Kopf und einen Fuß, aber keine Beine?", a:["bett"], l:"Bett", t:"Du liegst jede Nacht darin."},
+  {f:"Es hat viele Zähne, beißt aber nie. Was ist das?", a:["kamm","saege","reissverschluss","rechen"], l:"Kamm", t:"Damit machst du morgens deine Haare."},
+  {f:"Ich habe Städte, aber keine Häuser, Wälder, aber keine Bäume, und Wasser, aber keine Fische. Was bin ich?", a:["karte","landkarte","atlas","globus"], l:"Landkarte", t:"Man braucht mich, um den Weg zu finden."},
+  {f:"Was wird nass, während es trocknet?", a:["handtuch","tuch"], l:"Handtuch", t:"Du brauchst es nach dem Duschen."},
+  // ★★ Mittel (7.–12.)
+  {f:"Wie viele Monate im Jahr haben 28 Tage?", a:["12","zwoelf","alle"], exakt:true, l:"Alle 12", t:"Nicht nur der Februar …"},
+  {f:"Ein Bauer hat 17 Schafe. Alle bis auf 9 laufen weg. Wie viele Schafe bleiben ihm?", a:["9","neun"], exakt:true, l:"9", t:"Lies „alle bis auf 9“ ganz genau."},
+  {f:"Wie geht die Reihe weiter?  1 – 1 – 2 – 3 – 5 – 8 – 13 – ?", a:["21","einundzwanzig"], exakt:true, l:"21", t:"Jede Zahl ist die Summe der beiden davor."},
+  {f:"Was gehört dir, wird aber von anderen viel öfter benutzt als von dir selbst?", a:["name","namen","vorname"], l:"Dein Name", t:"Andere rufen dich damit."},
+  {f:"Welches Wort wird im Wörterbuch immer falsch geschrieben?", a:["falsch"], l:"„falsch“", t:"Lies die Frage Wort für Wort."},
+  {f:"Marias Vater hat fünf Töchter: Lala, Lele, Lili und Lolo. Wie heißt die fünfte Tochter?", a:["maria"], l:"Maria", t:"Wessen Vater ist es denn?"},
+  // ★★★ Schwer (13.–18.)
+  {f:"Ein Schläger und ein Ball kosten zusammen 1,10 €. Der Schläger kostet genau 1 € mehr als der Ball. Wie viel Cent kostet der Ball?", a:["5","05","005","5cent","fuenf","fuenfcent"], exakt:true, l:"5 Cent", t:"10 Cent ist falsch! Dann würde der Schläger 1,10 € kosten – zusammen 1,20 €."},
+  {f:"Wie geht die Reihe weiter?  2 – 6 – 12 – 20 – 30 – ?", a:["42","zweiundvierzig"], exakt:true, l:"42", t:"Schau dir die Abstände zwischen den Zahlen an."},
+  {f:"Ich bin so zerbrechlich, dass ich zerbreche, sobald jemand meinen Namen sagt. Was bin ich?", a:["stille","schweigen","ruhe"], l:"Die Stille", t:"Psst …"},
+  {f:"Wenn du mich hast, willst du mich teilen. Wenn du mich teilst, hast du mich nicht mehr. Was bin ich?", a:["geheimnis"], l:"Ein Geheimnis", t:"Man flüstert es jemandem ins Ohr."},
+  {f:"5 Maschinen brauchen 5 Minuten, um 5 Teile herzustellen. Wie viele Minuten brauchen 100 Maschinen für 100 Teile?", a:["5","fuenf","5minuten","fuenfminuten"], exakt:true, l:"5 Minuten", t:"Wie lange braucht eine Maschine für ein Teil?"},
+  {f:"Seerosen auf einem Teich verdoppeln jeden Tag ihre Fläche. Nach 48 Tagen ist der ganze Teich bedeckt. Nach wie vielen Tagen war genau die Hälfte bedeckt?", a:["47","siebenundvierzig"], exakt:true, l:"47 Tage", t:"Denk rückwärts: Was passiert am letzten Tag?"},
+  // ★★★★ Sehr schwer (19.–24.)
+  {f:"Ein Mann zeigt auf ein Foto und sagt: „Geschwister habe ich keine. Aber der Vater dieses Mannes ist der Sohn meines Vaters.“ Wer ist auf dem Foto?", a:["sohn","seinsohn","meinsohn","dessensohn"], l:"Sein Sohn", t:"„Der Sohn meines Vaters“ – wer ist das, wenn er keine Geschwister hat?"},
+  {f:"Wie geht die Reihe weiter?  1 – 11 – 21 – 1211 – 111221 – ?", a:["312211"], exakt:true, l:"312211", t:"Lies jede Zahl laut vor: „eine Eins“ → 11, „zwei Einsen“ → 21 …"},
+  {f:"Ich komme einmal in einer Minute vor, zweimal in einem Moment, aber nie in tausend Jahren. Was bin ich?", a:["m","buchstabem","derbuchstabem","dasm","einm"], exakt:true, l:"Der Buchstabe M", t:"Schau dir die Wörter ganz genau an – Buchstabe für Buchstabe."},
+  {f:"Ich bin eine dreistellige Zahl. Meine Zehnerziffer ist 5 größer als meine Einerziffer. Meine Hunderterziffer ist 8 kleiner als meine Zehnerziffer. Wer bin ich?", a:["194"], exakt:true, l:"194", t:"Die Hunderterziffer muss mindestens 1 sein – wie groß muss dann die Zehnerziffer sein?"},
+  {f:"Buchstabensalat (14 Buchstaben):  S · N · A · H · M · W · C · N · E · T · I · H · A · N", a:["weihnachtsmann"], l:"Weihnachtsmann", t:"Er kommt am Heiligabend mit einem großen Sack."},
+  {f:"Ein Vater ist heute viermal so alt wie sein Sohn. In 20 Jahren ist er nur noch doppelt so alt wie sein Sohn. Wie alt ist der Sohn heute?", a:["10","zehn","10jahre","zehnjahre"], exakt:true, l:"10 Jahre", t:"Probier es aus: Ist der Sohn 10, ist der Vater 40. Und in 20 Jahren?"}
 ];
+const STUFEN=[{n:"Leicht",s:"★",c:"#2e9d5b"},{n:"Mittel",s:"★★",c:"#1e88e5"},{n:"Schwer",s:"★★★",c:"#ef6c00"},{n:"Sehr schwer",s:"★★★★",c:"#c62828"}];
+function stufe(tag){return STUFEN[Math.floor((tag-1)/6)]}
 
 // Türchen-Reihenfolge auf dem Kalender (gemischt)
 const REIHENFOLGE=[14,3,21,8,1,17,11,24,6,19,2,13,22,9,16,5,20,12,4,23,10,18,7,15];
@@ -174,7 +182,7 @@ const FARBEN=["#ff5252","#ffca28","#69f0ae","#40c4ff","#e040fb","#ff9100"];
   for(let i=0;i<14;i++){const b=document.createElement("span");b.className="birne";const c=FARBEN[i%6];b.style.background=c;b.style.boxShadow="0 0 10px "+c;b.style.animationDelay=(i%3)*0.5+"s";l.appendChild(b);}
   for(let i=0;i<40;i++){const s=document.createElement("span");s.className="stern";s.style.left=Math.random()*100+"vw";s.style.top=Math.random()*60+"vh";s.style.animationDelay=Math.random()*2.5+"s";document.body.appendChild(s);}
 })();
-const SPEICHER="raetsel-advent-v1";
+const SPEICHER="raetsel-advent-v2";
 let zustand={geloest:{},test:false};
 try{const s=JSON.parse(localStorage.getItem(SPEICHER)||"null"); if(s) zustand=Object.assign(zustand,s);}catch(e){}
 function sichern(){try{localStorage.setItem(SPEICHER,JSON.stringify(zustand))}catch(e){}}
@@ -196,8 +204,8 @@ function norm(s){
 function pruefe(nr,eingabe){
   const r=RAETSEL[nr-1], n=norm(eingabe);
   if(!n) return false;
-  if(r.zahl){ return r.a.some(a=>n===a || n===norm(a)); }
-  return r.a.some(a=>n===a || (a.length>=4 && n.includes(a)));
+  if(r.zahl||r.exakt){ const z=n.replace(/[^0-9]/g,""); return r.a.some(a=>n===a || (/^[0-9]+$/.test(a) && z===a)); }
+  return r.a.some(a=>n===a || (a.length>=3 && n.includes(a)));
 }
 
 const grid=document.getElementById("grid");
@@ -242,6 +250,7 @@ function oeffne(tag){
   karte.innerHTML=`
     <button class="zu-x" aria-label="Schließen">×</button>
     <div class="tag">${tag}. Dezember</div>
+    <div class="stufe" style="background:${stufe(tag).c}">${stufe(tag).s} ${stufe(tag).n}</div>
     <h2>${r.f}</h2>
     <form class="eingabe" autocomplete="off">
       <input id="antwort" placeholder="Deine Antwort …" aria-label="Deine Antwort">
@@ -274,7 +283,7 @@ function oeffne(tag){
   };
   karte.querySelector("#loesBtn").onclick=()=>{
     msg.className="meldung";
-    msg.innerHTML="Die Lösung ist: <b>"+schoen(r.a[0])+"</b> – ohne Stern, aber morgen klappt’s bestimmt!";
+    msg.innerHTML="Die Lösung ist: <b>"+(r.l||schoen(r.a[0]))+"</b> – ohne Stern, aber morgen klappt’s bestimmt!";
   };
 }
 function schoen(w){
@@ -289,7 +298,7 @@ function zeigeGeloest(tag,neu){
     <div class="geschafft">
       <div class="gross">${alle?"🎁":"⭐"}</div>
       <div class="tag">${tag}. Dezember</div>
-      <h2>${neu?"Richtig! ":""}Die Lösung: ${schoen(r.a[0])}</h2>
+      <h2>${neu?"Richtig! ":""}Die Lösung: ${(r.l||schoen(r.a[0]))}</h2>
       <p style="margin:0 0 14px;color:#6b5a42">${alle?"Alle 24 Rätsel gelöst – Frohe Weihnachten! 🎄":r.f}</p>
       <button class="btn haupt" type="button">Weiter</button>
     </div>`;
